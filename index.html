@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniReg - Course Registration System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+  <!-- Navigation bar (menu links are built by script.js) -->
+  <header class="navbar">
+    <div class="brand">UniReg</div>
+    <nav id="nav"></nav>
+  </header>
+
+  <!-- Success / error messages -->
+  <p id="message"></p>
+
+  <main>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page">
+      <div class="hero2">
+        <div>
+          <span class="pill">FALL 2026 REGISTRATION</span>
+          <h1>Find your next <em>great course.</em></h1>
+          <p class="lead">Browse courses, check available seats and register in a few clicks.</p>
+          <div id="homeButtons"></div>
+          <p class="stars"><span>★★★★★</span> A simple registration system for students</p>
+        </div>
+        <div class="stack">
+          <div class="sc c1">PROGRAMMING</div>
+          <div class="sc c2">DATABASES</div>
+          <div class="sc c3">ANALYSIS</div>
+          <div class="float">New seats every term</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="stats" id="stats"></div>
+      <div class="features">
+        <div class="box">
+          <h3>Browse</h3>
+          <p>Search and sort all available courses.</p>
+        </div>
+        <div class="box">
+          <h3>Register</h3>
+          <p>Seats are checked automatically before you register.</p>
+        </div>
+        <div class="box">
+          <h3>Track</h3>
+          <p>See your courses, credit hours and tuition fees.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN PAGE -->
+    <section id="login" class="page">
+      <div class="auth">
+        <div class="auth-form">
+          <span class="pill">COURSE REGISTRATION PORTAL</span>
+          <h2>Sign in to UniReg</h2>
+          <p class="hint">Access your courses and university profile.</p>
+          <label>Account type</label>
+          <select id="loginRole">
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+          </select>
+          <label>Email</label>
+          <input id="loginEmail" type="email" placeholder="Enter your email">
+          <label>Password</label>
+          <div class="pwd">
+            <input id="loginPassword" type="password">
+            <button type="button" class="gray" onclick="togglePassword()">Show</button>
+          </div>
+          <button class="wide" onclick="login()">Sign in</button>
+          <p class="center">New student? <a href="#" onclick="go('register')">Create an account</a></p>
+          <hr>
+          <p class="hint">Explore a demo account</p>
+          <div class="demo">
+            <button class="gray" onclick="demoLogin('student')">Student demo</button>
+            <button class="gray" onclick="demoLogin('admin')">Admin demo</button>
+          </div>
+        </div>
+        <div class="auth-visual">
+          <span class="pill">FALL 2026 REGISTRATION</span>
+          <h2>Your courses,<br><em>one place.</em></h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER PAGE -->
+    <section id="register" class="page narrow">
+      <h2>Create account</h2>
+      <label>SSN (14 digits)</label>
+      <input id="regSsn">
+      <label>Full name</label>
+      <input id="regName">
+      <label>Email</label>
+      <input id="regEmail" type="email">
+      <label>Password</label>
+      <input id="regPassword" type="password">
+      <button onclick="registerAccount()">Create account</button>
+    </section>
+
+    <!-- STUDENT: COURSES PAGE -->
+    <section id="courses" class="page">
+      <h2>Available courses</h2>
+      <div class="toolbar">
+        <input id="searchBox" placeholder="Search by title..." oninput="renderCourses()">
+        <select id="sortBox" onchange="renderCourses()">
+          <option value="title">Sort by title</option>
+          <option value="credits">Sort by credit hours</option>
+          <option value="fee">Sort by tuition fee</option>
+        </select>
+      </div>
+      <div id="coursesList" class="grid"></div>
+    </section>
+
+    <!-- STUDENT: MY COURSES PAGE -->
+    <section id="my" class="page">
+      <h2>My registered courses</h2>
+      <div id="myList"></div>
+      <div id="totals" class="stats"></div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page narrow">
+      <h2>Contact us</h2>
+      <label>Name</label>
+      <input id="cName">
+      <label>Email</label>
+      <input id="cEmail" type="email">
+      <label>Message</label>
+      <textarea id="cMsg" rows="4"></textarea>
+      <button onclick="sendContact()">Send message</button>
+    </section>
+
+    <!-- ADMIN: MANAGE COURSES PAGE -->
+    <section id="admin" class="page">
+      <h2>Manage courses</h2>
+      <div class="formrow">
+        <input id="newTitle" placeholder="Title">
+        <input id="newDesc" placeholder="Description">
+        <input id="newCredits" type="number" placeholder="Credit hours">
+        <input id="newFee" type="number" placeholder="Tuition fee">
+        <input id="newSeats" type="number" placeholder="Seats">
+        <button id="saveBtn" onclick="saveCourse()">Add course</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Hours</th>
+            <th>Fee</th>
+            <th>Seats left</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminList"></tbody>
+      </table>
+    </section>
+
+    <!-- ADMIN: STUDENT RECORDS PAGE -->
+    <section id="records" class="page">
+      <h2>Student records</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>SSN</th>
+            <th>Registered courses</th>
+          </tr>
+        </thead>
+        <tbody id="recordsList"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- Course details popup -->
+  <dialog id="dlg"></dialog>
+
+  <footer>&copy; 2026 UniReg - Course Registration System</footer>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

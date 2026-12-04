@@ -1,0 +1,570 @@
+/* ===== Colors (change them here only) ===== */
+:root {
+  --bg: #0b0b0b;
+  --card: #171717;
+  --line: #2a2a2a;
+  --text: #ececec;
+  --muted: #9a9a9a;
+  --red: #d90429;
+  --red-light: #ff3b4e;
+  --red-dark: #5c0011;
+  --serif: "Playfair Display", Georgia, serif;
+}
+
+/* ===== General ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  color-scheme: dark;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 70vh;
+}
+
+a {
+  color: var(--red-light);
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  background: #000;
+  border-bottom: 2px solid var(--red);
+  padding: 14px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand {
+  color: var(--red-light);
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 18px;
+  padding: 6px 4px;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a.active {
+  color: white;
+  border-bottom-color: var(--red);
+}
+
+nav .user {
+  color: var(--red-light);
+  margin-left: 18px;
+}
+
+/* ===== Pages: hidden by default, JS shows one ===== */
+.page {
+  display: none;
+}
+
+.narrow {
+  max-width: 420px;
+  margin: 30px auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 25px;
+  border-radius: 10px;
+}
+
+/* ===== Pill label and divider ===== */
+.pill {
+  display: inline-block;
+  background: #2a0a10;
+  color: var(--red-light);
+  border: 1px solid var(--red-dark);
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+}
+
+.divider {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--red-dark), var(--red), #ff9aa5, var(--red-dark));
+  margin: 30px 0;
+}
+
+/* ===== Home hero ===== */
+.hero2 {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 30px;
+  align-items: center;
+  padding: 30px 0;
+}
+
+.hero2 h1 {
+  font-family: var(--serif);
+  font-size: 62px;
+  line-height: 1.05;
+  margin: 20px 0;
+}
+
+.hero2 em {
+  color: var(--red-light);
+  font-weight: 500;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 460px;
+}
+
+.stars {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 25px;
+}
+
+.stars span {
+  color: #f1c40f;
+  letter-spacing: 3px;
+  margin-right: 8px;
+}
+
+/* ===== Stack of tilted cards (pure CSS) ===== */
+.stack {
+  position: relative;
+  height: 400px;
+}
+
+.stack::before {
+  content: "";
+  position: absolute;
+  inset: 20px 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.sc {
+  position: absolute;
+  width: 190px;
+  height: 270px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 15px;
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: white;
+  box-shadow: 0 20px 40px #000a;
+}
+
+.c1 {
+  left: 4%;
+  top: 80px;
+  transform: rotate(-10deg);
+  background: linear-gradient(160deg, var(--red-light), var(--red-dark));
+}
+
+.c2 {
+  left: 32%;
+  top: 30px;
+  transform: rotate(3deg);
+  background: linear-gradient(160deg, #3a3a3a, #0d0d0d);
+  border: 1px solid var(--red);
+}
+
+.c3 {
+  left: 58%;
+  top: 90px;
+  transform: rotate(13deg);
+  background: linear-gradient(160deg, #8a1c2b, #2a0a10);
+}
+
+.float {
+  position: absolute;
+  bottom: 10px;
+  right: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+/* ===== Stats and feature boxes ===== */
+.stats {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.stats div {
+  flex: 1;
+  min-width: 150px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stats b {
+  display: block;
+  font-size: 28px;
+  color: var(--red-light);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* ===== Forms ===== */
+label {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  background: #0f0f0f;
+  color: var(--text);
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--red);
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+}
+
+.formrow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* ===== Buttons ===== */
+button {
+  background: var(--red);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+button:hover {
+  background: var(--red-light);
+}
+
+button.red {
+  background: transparent;
+  border: 1px solid var(--red);
+  color: var(--red-light);
+}
+
+button.red:hover {
+  background: var(--red);
+  color: white;
+}
+
+button.gray {
+  background: #2e2e2e;
+}
+
+button.gray:hover {
+  background: #3d3d3d;
+}
+
+button:disabled {
+  background: #2a2a2a;
+  color: #777;
+  cursor: default;
+}
+
+button.wide {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  font-size: 16px;
+}
+
+/* ===== Login split layout ===== */
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: stretch;
+  margin-top: 10px;
+}
+
+.auth-form {
+  padding: 20px 10px;
+}
+
+.auth-form h2 {
+  font-family: var(--serif);
+  font-size: 40px;
+  margin: 15px 0 5px;
+}
+
+.auth-visual {
+  border-radius: 18px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  min-height: 480px;
+  border: 1px solid var(--red);
+  background:
+    radial-gradient(circle at 80% 15%, var(--red) 0, transparent 35%),
+    radial-gradient(circle at 20% 70%, var(--red-dark) 0, transparent 50%),
+    #0d0d0d;
+}
+
+.auth-visual .pill {
+  align-self: flex-start;
+}
+
+.auth-visual h2 {
+  font-family: var(--serif);
+  font-size: 46px;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.auth-visual em {
+  color: var(--red-light);
+}
+
+.pwd {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pwd button {
+  margin: 0;
+}
+
+.demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.center {
+  text-align: center;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 22px 0 12px;
+}
+
+/* ===== Course cards ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.card:hover {
+  border-color: var(--red);
+}
+
+.card h3 {
+  margin: 0 0 6px;
+}
+
+.bar {
+  background: #2e2e2e;
+  height: 8px;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+
+.bar div {
+  background: var(--red);
+  height: 100%;
+  border-radius: 5px;
+}
+
+.course-row {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 15px;
+  border-radius: 10px;
+  margin: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+small {
+  color: var(--muted);
+}
+
+/* ===== Table ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  background: var(--red);
+  color: white;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+td button {
+  padding: 6px 10px;
+  margin: 0 4px 0 0;
+}
+
+/* ===== Messages ===== */
+#message {
+  text-align: center;
+  font-weight: bold;
+  min-height: 22px;
+  margin: 12px 0 0;
+}
+
+.success {
+  color: #4cd964;
+}
+
+.error {
+  color: var(--red-light);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ===== Popup and footer ===== */
+dialog {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--red);
+  border-radius: 12px;
+  padding: 25px;
+  max-width: 400px;
+}
+
+dialog::backdrop {
+  background: #000a;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 800px) {
+  .hero2,
+  .auth {
+    grid-template-columns: 1fr;
+  }
+
+  .hero2 h1 {
+    font-size: 42px;
+  }
+
+  .stack {
+    height: 340px;
+    overflow: hidden;
+  }
+
+  .sc {
+    width: 140px;
+    height: 200px;
+  }
+
+  .auth-visual {
+    min-height: 260px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
